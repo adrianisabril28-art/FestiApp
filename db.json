@@ -1,0 +1,38 @@
+{
+  "artistas": [
+    {
+      "id": "1",
+      "nombre": "Shakira",
+      "genero": "Pop",
+      "pais": "Colombia"
+    },
+    {
+      "id": "2",
+      "nombre": "Karol G",
+      "genero": "Reguetón",
+      "pais": "Colombia"
+    },
+    {
+      "id": "3",
+      "nombre": "Bad Bunny",
+      "genero": "Trap",
+      "pais": "Puerto Rico"
+    }
+  ],
+  "presentaciones": [
+    {
+      "id": "1",
+      "artistaId": "1",
+      "escenario": "Principal",
+      "fecha": "2026-12-15",
+      "hora": "20:00"
+    },
+    {
+      "id": "2",
+      "artistaId": "2",
+      "escenario": "Alternativo",
+      "fecha": "2026-12-15",
+      "hora": "21:00"
+    }
+  ]
+}
