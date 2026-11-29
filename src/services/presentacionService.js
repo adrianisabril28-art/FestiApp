@@ -1,23 +1,23 @@
 
 const API_URL = "http://localhost:3001/presentaciones";
 
-// Consultar todas las presentaciones
+// Obtener presentaciones
 export const obtenerPresentaciones = async () => {
   try {
     const respuesta = await fetch(API_URL);
 
     if (!respuesta.ok) {
-      throw new Error("Error al consultar las presentaciones");
+      throw new Error("Error al consultar presentaciones");
     }
 
     return await respuesta.json();
   } catch (error) {
-    console.error("Error:", error);
+    console.error(error);
     throw error;
   }
 };
 
-// Registrar una presentación
+// Registrar presentación
 export const registrarPresentacion = async (presentacion) => {
   try {
     const respuesta = await fetch(API_URL, {
@@ -29,17 +29,17 @@ export const registrarPresentacion = async (presentacion) => {
     });
 
     if (!respuesta.ok) {
-      throw new Error("No se pudo registrar la presentación");
+      throw new Error("Error al registrar presentación");
     }
 
     return await respuesta.json();
   } catch (error) {
-    console.error("Error:", error);
+    console.error(error);
     throw error;
   }
 };
 
-// Eliminar una presentación
+// Eliminar presentación
 export const eliminarPresentacion = async (id) => {
   try {
     const respuesta = await fetch(`${API_URL}/${id}`, {
@@ -47,12 +47,12 @@ export const eliminarPresentacion = async (id) => {
     });
 
     if (!respuesta.ok) {
-      throw new Error("No se pudo eliminar la presentación");
+      throw new Error("Error al eliminar presentación");
     }
 
     return true;
   } catch (error) {
-    console.error("Error:", error);
+    console.error(error);
     throw error;
   }
 };

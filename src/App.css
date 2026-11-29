@@ -1,184 +1,403 @@
-.counter {
-  font-size: 16px;
-  padding: 5px 10px;
-  border-radius: 5px;
-  color: var(--accent);
-  background: var(--accent-bg);
-  border: 2px solid transparent;
-  transition: border-color 0.3s;
-  margin-bottom: 24px;
 
-  &:hover {
-    border-color: var(--accent-border);
-  }
-  &:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 2px;
-  }
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap');
+
+/* CONFIGURACIÓN GENERAL */
+
+* {
+  box-sizing: border-box;
 }
 
-.hero {
-  position: relative;
-
-  .base,
-  .framework,
-  .vite {
-    inset-inline: 0;
-    margin: 0 auto;
-  }
-
-  .base {
-    width: 170px;
-    position: relative;
-    z-index: 0;
-  }
-
-  .framework,
-  .vite {
-    position: absolute;
-  }
-
-  .framework {
-    z-index: 1;
-    top: 34px;
-    height: 28px;
-    transform: perspective(2000px) rotateZ(300deg) rotateX(44deg) rotateY(39deg)
-      scale(1.4);
-  }
-
-  .vite {
-    z-index: 0;
-    top: 107px;
-    height: 26px;
-    width: auto;
-    transform: perspective(2000px) rotateZ(300deg) rotateX(40deg) rotateY(39deg)
-      scale(0.8);
-  }
+html {
+  min-height: 100%;
 }
 
-#center {
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #160d2b, #241044, #101c3d, #32134a);
+  background-attachment: fixed;
+  color: #ffffff;
+  font-family: 'Montserrat', sans-serif;
+}
+
+/* FONDO PRINCIPAL */
+
+.festival-app {
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at 15% 15%, rgba(139, 60, 190, 0.35), transparent 40%),
+    radial-gradient(ellipse at 85% 60%, rgba(45, 90, 180, 0.25), transparent 40%),
+    linear-gradient(135deg, #160d2b, #241044, #101c3d, #32134a);
+  background-attachment: fixed;
+}
+
+/* ENCABEZADO */
+
+.festival-header {
+  min-height: 390px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 60px 20px;
+  background:
+    linear-gradient(135deg, rgba(23, 12, 43, 0.85), rgba(85, 34, 130, 0.8)),
+    radial-gradient(circle at center, #8546bd, #160d29);
+  border-bottom: 3px solid #bd70ff;
+}
+
+.header-content {
+  max-width: 1200px;
+  width: 100%;
+}
+
+.festival-tag {
+  color: #f5c96a;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 4px;
+}
+
+.festival-header h1 {
+  font-size: clamp(55px, 10vw, 100px);
+  font-weight: 900;
+  margin: 18px 0;
+  letter-spacing: -5px;
+}
+
+.festival-header h1 span {
+  color: #d99aff;
+}
+
+.festival-header p {
+  font-size: 17px;
+  color: #e3d5f3;
+}
+
+.header-stats {
+  display: flex;
+  justify-content: center;
+  gap: 55px;
+  margin-top: 35px;
+}
+
+.header-stats div {
   display: flex;
   flex-direction: column;
-  gap: 25px;
-  place-content: center;
-  place-items: center;
-  flex-grow: 1;
-
-  @media (max-width: 1024px) {
-    padding: 32px 20px 24px;
-    gap: 18px;
-  }
+  gap: 5px;
 }
 
-#next-steps {
-  display: flex;
-  border-top: 1px solid var(--border);
-  text-align: left;
-
-  & > div {
-    flex: 1 1 0;
-    padding: 32px;
-    @media (max-width: 1024px) {
-      padding: 24px 20px;
-    }
-  }
-
-  .icon {
-    margin-bottom: 16px;
-    width: 22px;
-    height: 22px;
-  }
-
-  @media (max-width: 1024px) {
-    flex-direction: column;
-    text-align: center;
-  }
+.header-stats strong {
+  color: #e5a9ff;
+  font-size: 32px;
 }
 
-#docs {
-  border-right: 1px solid var(--border);
-
-  @media (max-width: 1024px) {
-    border-right: none;
-    border-bottom: 1px solid var(--border);
-  }
+.header-stats span {
+  font-size: 12px;
+  color: #e3d5f3;
+  text-transform: uppercase;
+  letter-spacing: 2px;
 }
 
-#next-steps ul {
-  list-style: none;
-  padding: 0;
-  display: flex;
-  gap: 8px;
-  margin: 32px 0 0;
+/* CONTENIDO MÁS ANCHO */
 
-  .logo {
-    height: 18px;
-  }
-
-  a {
-    color: var(--text-h);
-    font-size: 16px;
-    border-radius: 6px;
-    background: var(--social-bg);
-    display: flex;
-    padding: 6px 12px;
-    align-items: center;
-    gap: 8px;
-    text-decoration: none;
-    transition: box-shadow 0.3s;
-
-    &:hover {
-      box-shadow: var(--shadow);
-    }
-    .button-icon {
-      height: 18px;
-      width: 18px;
-    }
-  }
-
-  @media (max-width: 1024px) {
-    margin-top: 20px;
-    flex-wrap: wrap;
-    justify-content: center;
-
-    li {
-      flex: 1 1 calc(50% - 8px);
-    }
-
-    a {
-      width: 100%;
-      justify-content: center;
-      box-sizing: border-box;
-    }
-  }
+.festival-content {
+  max-width: 1450px;
+  width: 96%;
+  margin: 0 auto;
+  padding-top: 55px;
 }
 
-#spacer {
-  height: 88px;
-  border-top: 1px solid var(--border);
-  @media (max-width: 1024px) {
-    height: 48px;
-  }
+.festival-section {
+  margin-bottom: 55px;
 }
 
-.ticks {
+.section-heading {
+  margin-bottom: 28px;
+}
+
+.section-heading > span {
+  color: #d99aff;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 3px;
+}
+
+.section-heading h2 {
+  font-size: clamp(27px, 5vw, 38px);
+  font-weight: 800;
+  margin: 10px 0;
+  color: #ffffff;
+}
+
+.section-heading p {
+  color: #d4c2e8;
+}
+
+.subheading {
+  margin: 35px 0 20px;
+  font-size: 21px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.section-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #bd70ff, transparent);
+  margin: 60px 0;
+}
+
+/* FORMULARIOS */
+
+.festival-content .card {
+  background: linear-gradient(145deg, #30204a, #1b1430);
+  color: white;
+  border: 1px solid #754ba0;
+  border-radius: 16px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+}
+
+.festival-content .form-label {
+  color: #f0dfff;
+  font-weight: 600;
+}
+
+.festival-content .form-control,
+.festival-content .form-select {
+  background-color: #130e20;
+  color: white;
+  border: 1px solid #8057a5;
+  padding: 11px;
+}
+
+.festival-content .form-control:focus,
+.festival-content .form-select:focus {
+  background-color: #1d1430;
+  color: white;
+  border-color: #d99aff;
+  box-shadow: 0 0 0 3px rgba(217, 154, 255, 0.2);
+}
+
+.festival-content .form-control::placeholder {
+  color: #b5a2c9;
+}
+
+.festival-content .form-select option {
+  background: #211832;
+  color: white;
+}
+
+/* BOTONES */
+
+.festival-content .btn-primary {
+  background: linear-gradient(135deg, #8d43c4, #c15cff);
+  border: none;
+  color: white;
+  font-weight: 700;
+  padding: 10px 18px;
+  border-radius: 9px;
+  transition: 0.3s;
+}
+
+.festival-content .btn-primary:hover {
+  background: linear-gradient(135deg, #a85be0, #d58aff);
+  transform: translateY(-2px);
+}
+
+.festival-content .btn-danger {
+  font-weight: 600;
+  border-radius: 8px;
+}
+
+/* TARJETAS DE ARTISTAS */
+
+.artist-card {
   position: relative;
-  width: 100%;
+  min-height: 250px;
+  padding: 25px;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+}
 
-  &::before,
-  &::after {
-    content: '';
-    position: absolute;
-    top: -4.5px;
-    border: 5px solid transparent;
+.artist-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+}
+
+.artist-purple {
+  background: linear-gradient(145deg, #6332a0, #28163e);
+}
+
+.artist-pink {
+  background: linear-gradient(145deg, #a83c82, #451d4c);
+}
+
+.artist-blue {
+  background: linear-gradient(145deg, #315eaa, #192c50);
+}
+
+.artist-orange {
+  background: linear-gradient(145deg, #b66a35, #4c2922);
+}
+
+.artist-number {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: #ffffffb5;
+}
+
+.artist-icon {
+  font-size: 42px;
+  margin: 22px 0;
+}
+
+.artist-info h4 {
+  font-size: 19px;
+  font-weight: 800;
+  color: white;
+}
+
+.artist-genre {
+  display: inline-block;
+  background: rgba(255, 255, 255, 0.17);
+  color: white;
+  border-radius: 20px;
+  padding: 6px 12px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.artist-info p {
+  margin-top: 15px;
+  margin-bottom: 0;
+  color: #eee2fa;
+  font-size: 13px;
+}
+
+.artist-decoration {
+  position: absolute;
+  right: 15px;
+  bottom: -35px;
+  font-size: 110px;
+  color: rgba(255, 255, 255, 0.08);
+  font-weight: 900;
+  pointer-events: none;
+}
+
+.empty-artists {
+  padding: 35px;
+  text-align: center;
+  background: #30204a;
+  border-radius: 15px;
+  color: #e5d3f7;
+  border: 1px solid #754ba0;
+}
+
+.empty-artists span {
+  font-size: 40px;
+}
+
+/* TABLAS DE PRESENTACIONES */
+
+.festival-content .table-responsive {
+  background: #211832;
+  border: 1px solid #754ba0;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+}
+
+.festival-content .table {
+  margin-bottom: 0;
+  color: white;
+}
+
+.festival-content .table-dark {
+  --bs-table-bg: #3a2454;
+  --bs-table-color: white;
+}
+
+.festival-content .table-striped > tbody > tr:nth-of-type(odd) > * {
+  --bs-table-bg-type: #2b1e3d;
+}
+
+.festival-content .table-hover > tbody > tr:hover > * {
+  --bs-table-bg-state: #44305c;
+  color: white;
+}
+
+.festival-content .table td,
+.festival-content .table th {
+  padding: 15px;
+  vertical-align: middle;
+}
+
+/* MENSAJES */
+
+.festival-content .alert {
+  border-radius: 12px;
+  margin-bottom: 25px;
+  font-weight: 600;
+}
+
+.loading-message {
+  text-align: center;
+  padding: 80px 20px;
+}
+
+.loading-message p {
+  margin-top: 15px;
+  color: #e3d5f3;
+}
+
+/* PIE DE PÁGINA */
+
+.festival-footer {
+  text-align: center;
+  padding: 50px 15px;
+  margin-top: 70px;
+  border-top: 1px solid #754ba0;
+}
+
+.festival-footer h3 {
+  font-weight: 900;
+  color: #d99aff;
+}
+
+.festival-footer p {
+  color: #d4c2e8;
+}
+
+.festival-footer small {
+  color: #b4a1c7;
+}
+
+/* DISEÑO RESPONSIVE */
+
+@media (max-width: 600px) {
+  .festival-header {
+    min-height: 340px;
   }
 
-  &::before {
-    left: 0;
-    border-left-color: var(--border);
+  .header-stats {
+    gap: 35px;
   }
-  &::after {
-    right: 0;
-    border-right-color: var(--border);
+
+  .festival-content {
+    width: 94%;
+  }
+
+  .festival-content .table td,
+  .festival-content .table th {
+    padding: 10px;
+    font-size: 12px;
+  }
+
+  .artist-card {
+    min-height: 220px;
   }
 }

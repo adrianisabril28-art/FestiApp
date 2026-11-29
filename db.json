@@ -2,21 +2,30 @@
   "artistas": [
     {
       "id": "1",
+      "nombre": "Daddy Yankee",
+      "genero": "Reguetón",
+      "pais": "Puerto Rico"
+    },
+    {
+      "id": "2",
       "nombre": "Shakira",
       "genero": "Pop",
       "pais": "Colombia"
     },
     {
-      "id": "2",
-      "nombre": "Karol G",
-      "genero": "Reguetón",
+      "id": "3",
+      "nombre": "Camilo",
+      "genero": "Pop latino",
       "pais": "Colombia"
     },
     {
-      "id": "3",
-      "nombre": "Bad Bunny",
-      "genero": "Trap",
-      "pais": "Puerto Rico"
+      "id": "4",
+      "nombre": "Romeo Santos",
+      "genero": "Bachata",
+      "pais": "Estados Unidos"
+    },
+    {
+
     }
   ],
   "presentaciones": [
@@ -33,6 +42,20 @@
       "escenario": "Alternativo",
       "fecha": "2026-12-15",
       "hora": "21:00"
+    },
+    {
+      "id": "3",
+      "artistaId": "3",
+      "escenario": "Principal",
+      "fecha": "2026-12-16",
+      "hora": "19:00"
+    },
+    {
+      "id": "4",
+      "artistaId": "4",
+      "escenario": "Alternativo",
+      "fecha": "2026-12-16",
+      "hora": "20:00"
     }
   ]
 }

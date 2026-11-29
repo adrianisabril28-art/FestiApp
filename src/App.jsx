@@ -1,122 +1,197 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+
+import { useEffect, useState } from "react";
+
+import {
+  obtenerArtistas,
+  registrarArtista
+} from "./services/artistaService";
+
+import {
+  obtenerPresentaciones,
+  registrarPresentacion,
+  eliminarPresentacion
+} from "./services/presentacionService";
+
+import Artistas from "./components/Artistas";
+import FormularioArtista from "./components/FormularioArtista";
+import Presentaciones from "./components/Presentaciones";
+import FormularioPresentacion from "./components/FormularioPresentacion";
+
+import "./App.css";
 
 function App() {
-  const [count, setCount] = useState(0)
+  const [artistas, setArtistas] = useState([]);
+  const [presentaciones, setPresentaciones] = useState([]);
+  const [cargando, setCargando] = useState(true);
+  const [error, setError] = useState("");
+  const [mensaje, setMensaje] = useState("");
+
+  const cargarDatos = async () => {
+    try {
+      setCargando(true);
+      setError("");
+
+      const [datosArtistas, datosPresentaciones] = await Promise.all([
+        obtenerArtistas(),
+        obtenerPresentaciones()
+      ]);
+
+      setArtistas(datosArtistas);
+      setPresentaciones(datosPresentaciones);
+    } catch {
+      setError("No se pudieron cargar los datos. Comprueba la conexión.");
+    } finally {
+      setCargando(false);
+    }
+  };
+
+  useEffect(() => {
+    cargarDatos();
+  }, []);
+
+  const agregarArtista = async (artista) => {
+    try {
+      setError("");
+      setMensaje("");
+
+      const nuevoArtista = await registrarArtista(artista);
+      setArtistas((anteriores) => [...anteriores, nuevoArtista]);
+      setMensaje("¡Artista registrado correctamente!");
+    } catch {
+      setError("No se pudo registrar el artista.");
+    }
+  };
+
+  const agregarPresentacion = async (presentacion) => {
+    try {
+      setError("");
+      setMensaje("");
+
+      const nuevaPresentacion = await registrarPresentacion(presentacion);
+
+      setPresentaciones((anteriores) => [
+        ...anteriores,
+        nuevaPresentacion
+      ]);
+
+      setMensaje("¡Presentación registrada correctamente!");
+    } catch {
+      setError("No se pudo registrar la presentación.");
+    }
+  };
+
+  const borrarPresentacion = async (id) => {
+    const confirmar = window.confirm(
+      "¿Estás seguro de eliminar esta presentación?"
+    );
+
+    if (!confirmar) return;
+
+    try {
+      setError("");
+      setMensaje("");
+
+      await eliminarPresentacion(id);
+
+      setPresentaciones((anteriores) =>
+        anteriores.filter(
+          (presentacion) => String(presentacion.id) !== String(id)
+        )
+      );
+
+      setMensaje("Presentación eliminada correctamente.");
+    } catch {
+      setError("No se pudo eliminar la presentación.");
+    }
+  };
 
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+    <main className="festival-app">
+      <header className="festival-header">
+        <div className="header-content">
+          <span className="festival-tag">★ EL FESTIVAL DE LA MÚSICA ★</span>
 
-      <div className="ticks"></div>
+          <h1>Festi<span>App</span></h1>
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
+          <p>La música nos une. Vive cada presentación.</p>
 
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+          <div className="header-stats">
+            <div>
+              <strong>{artistas.length}</strong>
+              <span>Artistas</span>
+            </div>
+
+            <div>
+              <strong>{presentaciones.length}</strong>
+              <span>Presentaciones</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <div className="festival-content">
+        {mensaje && (
+          <div className="alert alert-success">{mensaje}</div>
+        )}
+
+        {error && (
+          <div className="alert alert-danger">{error}</div>
+        )}
+
+        {cargando ? (
+          <div className="loading-message">
+            <div className="spinner-border text-light" />
+            <p>Cargando el festival...</p>
+          </div>
+        ) : (
+          <>
+            <section className="festival-section">
+              <div className="section-heading">
+                <span>01 / TALENTO</span>
+                <h2>Gestión de artistas</h2>
+                <p>Conoce y administra a los protagonistas del festival.</p>
+              </div>
+
+              <FormularioArtista onRegistrar={agregarArtista} />
+
+              <h3 className="subheading">Artistas registrados</h3>
+
+              <Artistas artistas={artistas} />
+            </section>
+
+            <div className="section-divider" />
+
+            <section className="festival-section">
+              <div className="section-heading">
+                <span>02 / ESCENARIOS</span>
+                <h2>Presentaciones</h2>
+                <p>Organiza las fechas y horarios de cada espectáculo.</p>
+              </div>
+
+              <FormularioPresentacion
+                artistas={artistas}
+                onRegistrar={agregarPresentacion}
+              />
+
+              <h3 className="subheading">Programación del festival</h3>
+
+              <Presentaciones
+                presentaciones={presentaciones}
+                artistas={artistas}
+                onEliminar={borrarPresentacion}
+              />
+            </section>
+          </>
+        )}
+
+        <footer className="festival-footer">
+          <h3>FestiApp 🎵</h3>
+          <p>La música crea momentos inolvidables.</p>
+          <small>Proyecto académico de gestión de festivales musicales.</small>
+        </footer>
+      </div>
+    </main>
+  );
 }
 
-export default App
+export default App;
