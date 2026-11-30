@@ -7,6 +7,28 @@ function Artistas({ artistas }) {
     "artist-orange"
   ];
 
+  const obtenerImagen = (nombre) => {
+    const nombreArtista = nombre.toLowerCase();
+
+    if (nombreArtista.includes("daddy yankee")) {
+      return "/image/daddy-yankee.jpg.jpg";
+    }
+
+    if (nombreArtista.includes("shakira")) {
+      return "/image/shakira.jpg.jpg";
+    }
+
+    if (nombreArtista.includes("camilo")) {
+      return "/image/camilo.jpg.jpg";
+    }
+
+    if (nombreArtista.includes("romeo santos")) {
+      return "/image/romeo-santos.jpg.jpeg";
+    }
+
+    return null;
+  };
+
   return (
     <div className="row g-4">
       {artistas.length === 0 ? (
@@ -25,7 +47,15 @@ function Artistas({ artistas }) {
               </div>
 
               <div className="artist-icon">
-                🎤
+                {obtenerImagen(artista.nombre) ? (
+                  <img
+                    src={obtenerImagen(artista.nombre)}
+                    alt={artista.nombre}
+                    className="artist-image"
+                  />
+                ) : (
+                  <span>🎤</span>
+                )}
               </div>
 
               <div className="artist-info">

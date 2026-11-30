@@ -7,17 +7,35 @@ function FormularioPresentacion({ artistas, onRegistrar }) {
   const [fecha, setFecha] = useState("");
   const [hora, setHora] = useState("");
 
+  const escenarios = [
+    {
+      nombre: "Principal",
+      icono: "🎤",
+      descripcion: "Grandes artistas"
+    },
+    {
+      nombre: "Alternativo",
+      icono: "🎸",
+      descripcion: "Música en vivo"
+    },
+    {
+      nombre: "Electrónico",
+      icono: "🎧",
+      descripcion: "DJ y electrónica"
+    }
+  ];
+
   const manejarEnvio = (e) => {
     e.preventDefault();
 
-    if (!artistaId || !escenario.trim() || !fecha || !hora) {
+    if (!artistaId || !escenario || !fecha || !hora) {
       alert("Todos los campos son obligatorios");
       return;
     }
 
     onRegistrar({
       artistaId,
-      escenario: escenario.trim(),
+      escenario,
       fecha,
       hora
     });
@@ -36,12 +54,14 @@ function FormularioPresentacion({ artistas, onRegistrar }) {
       <h5 className="mb-3">Registrar presentación</h5>
 
       <label className="form-label">Artista</label>
+
       <select
         className="form-select mb-3"
         value={artistaId}
         onChange={(e) => setArtistaId(e.target.value)}
       >
         <option value="">Selecciona un artista</option>
+
         {artistas.map((artista) => (
           <option key={artista.id} value={artista.id}>
             {artista.nombre}
@@ -50,14 +70,27 @@ function FormularioPresentacion({ artistas, onRegistrar }) {
       </select>
 
       <label className="form-label">Escenario</label>
-      <input
-        className="form-control mb-3"
-        value={escenario}
-        onChange={(e) => setEscenario(e.target.value)}
-        placeholder="Ej. Escenario principal"
-      />
+
+      <div className="scenario-options mb-3">
+        {escenarios.map((item) => (
+          <button
+            type="button"
+            key={item.nombre}
+            className={`scenario-option ${
+              escenario === item.nombre ? "selected" : ""
+            }`}
+            onClick={() => setEscenario(item.nombre)}
+          >
+            <span className="scenario-icon">{item.icono}</span>
+            <strong>{item.nombre}</strong>
+            <small>{item.descripcion}</small>
+            {escenario === item.nombre && <span>✓ Seleccionado</span>}
+          </button>
+        ))}
+      </div>
 
       <label className="form-label">Fecha</label>
+
       <input
         type="date"
         className="form-control mb-3"
@@ -66,6 +99,7 @@ function FormularioPresentacion({ artistas, onRegistrar }) {
       />
 
       <label className="form-label">Hora</label>
+
       <input
         type="time"
         className="form-control mb-3"

@@ -25,7 +25,10 @@
       "pais": "Estados Unidos"
     },
     {
-
+      "nombre": "Carlos Vives",
+      "genero": "vallenato y cumbia, fusionados con pop latino, rock",
+      "pais": "Colombia",
+      "id": "9e6AZLb"
     }
   ],
   "presentaciones": [
@@ -56,6 +59,13 @@
       "escenario": "Alternativo",
       "fecha": "2026-12-16",
       "hora": "20:00"
+    },
+    {
+      "artistaId": "1",
+      "escenario": "Principal",
+      "fecha": "2026-12-24",
+      "hora": "21:12",
+      "id": "VZJ_lmz"
     }
   ]
 }

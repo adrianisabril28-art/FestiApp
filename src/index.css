@@ -1,111 +1,617 @@
+
+/* =====================================
+   FESTIAPP - DISEÑO MUSICAL NEÓN
+===================================== */
+
 :root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
-  --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
-
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
-
-  font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
-  color-scheme: light dark;
-  color: var(--text);
-  background: var(--bg);
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: #f8f7ff;
+  background: #090b20;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
 
-  @media (max-width: 1024px) {
-    font-size: 16px;
-  }
+  --fondo: #090b20;
+  --panel: #111633;
+  --panel-claro: #191e43;
+  --morado: #762cff;
+  --violeta: #b52cff;
+  --rosa: #ed35d1;
+  --azul: #08c9f5;
+  --texto: #f8f7ff;
+  --texto-secundario: #b9b8d8;
+  --borde: rgba(155, 112, 255, 0.25);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --bg: #16171d;
-    --border: #2e303a;
-    --code-bg: #1f2028;
-    --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
-    --social-bg: rgba(47, 48, 58, 0.5);
-    --shadow:
-      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
-  }
+* {
+  box-sizing: border-box;
+}
 
-  #social .button-icon {
-    filter: invert(1) brightness(2);
-  }
+html {
+  min-width: 320px;
+  scroll-behavior: smooth;
 }
 
 body {
   margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at 10% 5%, rgba(101, 35, 205, 0.22), transparent 35%),
+    radial-gradient(ellipse at 95% 85%, rgba(14, 91, 190, 0.15), transparent 35%),
+    var(--fondo);
+  color: var(--texto);
 }
 
 #root {
-  width: 1126px;
-  max-width: 100%;
-  margin: 0 auto;
-  text-align: center;
-  border-inline: 1px solid var(--border);
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-  box-sizing: border-box;
-}
-
-h1,
-h2 {
-  font-family: var(--heading);
-  font-weight: 500;
-  color: var(--text-h);
-}
-
-h1 {
-  font-size: 56px;
-  letter-spacing: -1.68px;
-  margin: 32px 0;
-  @media (max-width: 1024px) {
-    font-size: 36px;
-    margin: 20px 0;
-  }
-}
-h2 {
-  font-size: 24px;
-  line-height: 118%;
-  letter-spacing: -0.24px;
-  margin: 0 0 8px;
-  @media (max-width: 1024px) {
-    font-size: 20px;
-  }
-}
-p {
+  width: 100%;
+  min-height: 100vh;
   margin: 0;
+  text-align: left;
 }
 
-code,
-.counter {
-  font-family: var(--mono);
-  display: inline-flex;
-  border-radius: 4px;
-  color: var(--text-h);
+button,
+input,
+select {
+  font: inherit;
 }
 
-code {
+button {
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+h1, h2, h3, h4, h5 {
+  color: var(--texto);
+  font-weight: 700;
+}
+
+p {
+  color: var(--texto-secundario);
+}
+
+/* =====================================
+   CONTENEDOR PRINCIPAL
+===================================== */
+
+.festival-app {
+  width: 100%;
+  min-height: 100vh;
+  padding: 25px;
+}
+
+/* =====================================
+   ENCABEZADO
+===================================== */
+
+.festival-header {
+  position: relative;
+  overflow: hidden;
+  min-height: 300px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 55px 35px;
+  margin-bottom: 30px;
+  border: 1px solid var(--borde);
+  border-radius: 26px;
+  background:
+    linear-gradient(90deg, rgba(10, 9, 36, 0.96), rgba(33, 10, 78, 0.76)),
+    radial-gradient(circle at 80% 20%, #8a22ff, transparent 45%);
+  box-shadow: 0 15px 50px rgba(87, 29, 190, 0.2);
+}
+
+.festival-header::before {
+  content: "♫";
+  position: absolute;
+  right: 8%;
+  top: -65px;
+  font-size: 330px;
+  line-height: 1;
+  color: rgba(191, 91, 255, 0.12);
+  transform: rotate(-12deg);
+}
+
+.header-content {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  text-align: left;
+}
+
+.festival-tag {
+  display: inline-block;
+  padding: 8px 17px;
+  margin-bottom: 15px;
+  border: 1px solid rgba(222, 142, 255, 0.5);
+  border-radius: 30px;
+  background: rgba(132, 39, 235, 0.2);
+  color: #e9bdff;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.festival-header h1 {
+  margin: 0;
+  font-size: clamp(48px, 7vw, 82px);
+  line-height: 1.1;
+  font-weight: 900;
+  letter-spacing: -3px;
+  color: white;
+}
+
+.festival-header h1 span {
+  color: #db5cff;
+  text-shadow: 0 0 25px rgba(218, 73, 255, 0.7);
+}
+
+.festival-header p {
+  margin-top: 13px;
+  font-size: 18px;
+}
+
+.header-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-top: 28px;
+}
+
+.header-stats > div {
+  min-width: 145px;
+  padding: 16px 23px;
+  border: 1px solid var(--borde);
+  border-radius: 17px;
+  background: rgba(25, 27, 72, 0.82);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+}
+
+.header-stats strong {
+  display: block;
+  color: #fff;
+  font-size: 32px;
+  line-height: 1.2;
+}
+
+.header-stats span {
+  color: #c7b9f5;
+  font-size: 13px;
+}
+
+/* =====================================
+   CONTENIDO
+===================================== */
+
+.festival-content {
+  width: 100%;
+  max-width: 1600px;
+  margin: 0 auto;
+}
+
+.festival-section {
+  padding: 30px;
+  margin-bottom: 30px;
+  border: 1px solid var(--borde);
+  border-radius: 24px;
+  background: linear-gradient(145deg, #131936, #0e122c);
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.2);
+}
+
+.section-heading {
+  margin-bottom: 27px;
+}
+
+.section-heading > span {
+  display: inline-block;
+  margin-bottom: 10px;
+  color: #d46bff;
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+.section-heading h2 {
+  margin: 0 0 8px;
+  font-size: clamp(25px, 4vw, 34px);
+  color: white;
+}
+
+.section-heading p {
   font-size: 15px;
-  line-height: 135%;
-  padding: 4px 8px;
-  background: var(--code-bg);
+}
+
+.subheading {
+  margin: 32px 0 20px;
+  font-size: 21px;
+  color: #e8d7ff;
+}
+
+.section-divider {
+  height: 2px;
+  margin: 35px 0;
+  background: linear-gradient(90deg, transparent, #8d36ff, #e13bdb, transparent);
+}
+
+/* =====================================
+   TARJETAS DE ARTISTAS
+===================================== */
+
+.artist-card,
+.artista-card,
+.festival-content .card {
+  overflow: hidden;
+  border: 1px solid var(--borde) !important;
+  border-radius: 19px !important;
+  background: linear-gradient(145deg, #20234c, #121631) !important;
+  color: white !important;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.22);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.artist-card:hover,
+.artista-card:hover,
+.festival-content .card:hover {
+  transform: translateY(-6px);
+  border-color: #a84cff !important;
+  box-shadow: 0 12px 30px rgba(132, 47, 255, 0.25);
+}
+
+.artist-card img,
+.artista-card img {
+  width: 100%;
+  object-fit: cover;
+}
+
+.artist-card h3,
+.artista-card h3,
+.festival-content .card h5 {
+  color: white !important;
+  font-weight: 800;
+}
+
+.artist-card p,
+.artista-card p,
+.festival-content .card p {
+  color: var(--texto-secundario) !important;
+}
+
+.artist-card .badge,
+.artista-card .badge {
+  background: linear-gradient(90deg, #792cff, #c12dff) !important;
+  border-radius: 30px;
+  padding: 7px 13px;
+}
+
+/* =====================================
+   FORMULARIOS
+===================================== */
+
+.festival-section form {
+  padding: 24px;
+  margin-bottom: 25px;
+  border: 1px solid rgba(154, 100, 255, 0.25);
+  border-radius: 18px;
+  background: rgba(31, 31, 75, 0.65);
+}
+
+.festival-section label,
+.festival-section .form-label {
+  display: block;
+  margin-bottom: 8px;
+  color: #e5d9ff;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.festival-section input,
+.festival-section select,
+.festival-section textarea,
+.festival-section .form-control,
+.festival-section .form-select {
+  width: 100%;
+  min-height: 45px;
+  padding: 11px 14px;
+  border: 1px solid rgba(170, 130, 255, 0.3);
+  border-radius: 11px;
+  outline: none;
+  background-color: #10152f;
+  color: white;
+  transition: all 0.2s ease;
+}
+
+.festival-section input:focus,
+.festival-section select:focus,
+.festival-section textarea:focus,
+.festival-section .form-control:focus,
+.festival-section .form-select:focus {
+  border-color: #b44cff;
+  box-shadow: 0 0 0 3px rgba(173, 66, 255, 0.16);
+  background-color: #141a39;
+  color: white;
+}
+
+.festival-section input::placeholder {
+  color: #8586aa;
+}
+
+.festival-section select option {
+  background: #151936;
+  color: white;
+}
+
+/* =====================================
+   BOTONES
+===================================== */
+
+.festival-section .btn-primary,
+.festival-section button[type="submit"] {
+  padding: 11px 23px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(100deg, #762cff, #bd2cff);
+  color: white;
+  font-weight: 800;
+  box-shadow: 0 5px 18px rgba(139, 43, 255, 0.3);
+}
+
+.festival-section .btn-primary:hover,
+.festival-section button[type="submit"]:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(183, 43, 255, 0.45);
+  background: linear-gradient(100deg, #963fff, #dc3cff);
+}
+
+.festival-section .btn-danger {
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(100deg, #df244c, #fa405f);
+  color: white;
+}
+
+.festival-section .btn-danger:hover {
+  transform: scale(1.05);
+  box-shadow: 0 5px 15px rgba(240, 40, 85, 0.3);
+}
+
+/* =====================================
+   TABLAS DE PRESENTACIONES
+===================================== */
+
+.table-responsive {
+  overflow-x: auto;
+  border: 1px solid var(--borde);
+  border-radius: 16px;
+  background: #111632;
+}
+
+.festival-section .table {
+  min-width: 600px;
+  margin-bottom: 0;
+  color: white;
+  vertical-align: middle;
+  --bs-table-bg: transparent;
+  --bs-table-color: white;
+  --bs-table-striped-bg: rgba(112, 72, 190, 0.10);
+  --bs-table-hover-bg: rgba(139, 73, 255, 0.13);
+  --bs-table-border-color: rgba(150, 125, 220, 0.15);
+}
+
+.festival-section .table thead th,
+.festival-section .table-dark th {
+  padding: 16px;
+  border: none;
+  background: linear-gradient(90deg, #5120ad, #792bd0);
+  color: white;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.festival-section .table tbody td {
+  padding: 15px;
+  border-color: rgba(150, 125, 220, 0.15);
+  color: #e6e4fa;
+}
+
+.festival-section .table tbody tr:hover {
+  background: rgba(130, 65, 255, 0.10);
+}
+
+/* =====================================
+   ALERTAS Y CARGA
+===================================== */
+
+.festival-content .alert {
+  border-radius: 13px;
+  border: 1px solid transparent;
+}
+
+.festival-content .alert-success {
+  background: rgba(16, 185, 129, 0.13);
+  border-color: rgba(16, 185, 129, 0.35);
+  color: #6fffd0;
+}
+
+.festival-content .alert-danger {
+  background: rgba(239, 68, 68, 0.13);
+  border-color: rgba(239, 68, 68, 0.35);
+  color: #ff9eac;
+}
+
+.loading-message {
+  padding: 65px 20px;
+  text-align: center;
+  color: white;
+}
+
+.loading-message p {
+  margin-top: 15px;
+  font-weight: 600;
+}
+
+/* =====================================
+   PIE DE PÁGINA
+===================================== */
+
+.festival-footer {
+  position: relative;
+  overflow: hidden;
+  padding: 32px 20px;
+  margin-top: 30px;
+  border: 1px solid rgba(186, 77, 255, 0.35);
+  border-radius: 20px;
+  background: linear-gradient(110deg, #371078, #7419ad, #182c77);
+  text-align: center;
+}
+
+.festival-footer h3 {
+  margin-bottom: 10px;
+  color: white;
+  font-size: 27px;
+  font-weight: 900;
+}
+
+.festival-footer p {
+  margin-bottom: 8px;
+  color: #f1dcff;
+}
+
+.festival-footer small {
+  color: #d3c5f7;
+}
+
+/* =====================================
+   RESPONSIVE - TABLET
+===================================== */
+
+@media (max-width: 900px) {
+  .festival-app {
+    padding: 16px;
+  }
+
+  .festival-header {
+    min-height: 260px;
+    padding: 35px 25px;
+  }
+
+  .festival-section {
+    padding: 22px;
+  }
+
+  .header-stats > div {
+    min-width: 125px;
+  }
+}
+
+/* =====================================
+   RESPONSIVE - CELULAR
+===================================== */
+
+@media (max-width: 576px) {
+  .festival-app {
+    padding: 10px;
+  }
+
+  .festival-header {
+    min-height: 240px;
+    padding: 28px 18px;
+    border-radius: 18px;
+  }
+
+  .festival-header h1 {
+    font-size: 48px;
+    letter-spacing: -2px;
+  }
+
+  .festival-header p {
+    font-size: 15px;
+  }
+
+  .header-stats {
+    gap: 9px;
+  }
+
+  .header-stats > div {
+    min-width: 0;
+    flex: 1;
+    padding: 12px;
+  }
+
+  .header-stats strong {
+    font-size: 25px;
+  }
+
+  .festival-section {
+    padding: 17px;
+    border-radius: 17px;
+  }
+
+  .section-heading h2 {
+    font-size: 25px;
+  }
+
+  .festival-section form {
+    padding: 16px;
+  }
+
+  .subheading {
+    font-size: 19px;
+  }
+
+  .festival-footer {
+    padding: 25px 15px;
+  }
+}
+.artist-image {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+  border-radius: 13px;
+  margin-bottom: 15px;
+  border: 1px solid rgba(192, 132, 252, 0.4);
+  transition: transform 0.3s ease;
+}
+
+.artist-image:hover {
+  transform: scale(1.03);
+}
+
+.artist-icon {
+  width: 115px;
+  height: 115px;
+  margin: 20px auto;
+  border-radius: 50%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 4px solid rgba(255, 255, 255, 0.75);
+  background: rgba(255, 255, 255, 0.12);
+  font-size: 45px;
+}
+
+.artist-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.hero-banner {
+  position: relative;
+  overflow: hidden;
+}
+
+.festival-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  position: absolute;
+  inset: 0;
+  opacity: 0.35;
+  z-index: 0;
+}
+
+.hero-information {
+  position: relative;
+  z-index: 2;
 }
